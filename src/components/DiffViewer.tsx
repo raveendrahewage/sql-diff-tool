@@ -30,7 +30,7 @@ const customStyles = {
   }
 };
 
-export default function DiffViewer({ oldValue, newValue, leftTitle, rightTitle }: DiffViewerProps) {
+const DiffViewer = ({ oldValue, newValue, leftTitle, rightTitle }: DiffViewerProps) => {
   return (
     <div style={{ borderRadius: '8px', overflow: 'hidden', fontSize: '13px', border: '1px solid var(--border)' }}>
       <ReactDiffViewer
@@ -45,4 +45,6 @@ export default function DiffViewer({ oldValue, newValue, leftTitle, rightTitle }
       />
     </div>
   );
-}
+};
+
+export default DiffViewer;

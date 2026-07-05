@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { testConnection } from '@/lib/db';
 
-export async function POST(req: NextRequest) {
+export const POST = async (req: NextRequest) => {
   try {
     const { connectionString1, connectionString2 } = await req.json();
 

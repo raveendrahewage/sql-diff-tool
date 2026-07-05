@@ -27,7 +27,7 @@ const DiffViewer = dynamic(() => import('@/components/DiffViewer'), {
   ssr: false,
 });
 
-export default function Home() {
+const Home = () => {
   // Connection state
   const [connString1, setConnString1] = useState('');
   const [connString2, setConnString2] = useState('');
@@ -860,4 +860,6 @@ export default function Home() {
       </main>
     </div>
   );
-}
+};
+
+export default Home;

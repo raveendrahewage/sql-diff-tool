@@ -17,7 +17,7 @@ export interface DatabaseSchema {
 }
 
 // Establishes a connection and returns the schema
-export async function getDatabaseSchema(connectionString: string): Promise<DatabaseSchema> {
+export const getDatabaseSchema = async (connectionString: string): Promise<DatabaseSchema> => {
   const dbNameMatch = connectionString.match(/Database=([^;]+)/i) || connectionString.match(/\/([^?]+)/);
   const label = dbNameMatch ? dbNameMatch[1] : 'UnknownDB';
   
@@ -119,7 +119,7 @@ export async function getDatabaseSchema(connectionString: string): Promise<Datab
 }
 
 // Test database connection
-export async function testConnection(connectionString: string): Promise<{ success: boolean; database?: string; server?: string; error?: string }> {
+export const testConnection = async (connectionString: string): Promise<{ success: boolean; database?: string; server?: string; error?: string }> => {
   try {
     const pool = new sql.ConnectionPool(connectionString);
     await pool.connect();
@@ -139,7 +139,7 @@ export async function testConnection(connectionString: string): Promise<{ succes
 }
 
 // Execute query/script on DB
-export async function executeScript(connectionString: string, script: string): Promise<{ success: boolean; error?: string }> {
+export const executeScript = async (connectionString: string, script: string): Promise<{ success: boolean; error?: string }> => {
   const pool = new sql.ConnectionPool(connectionString);
   await pool.connect();
   try {

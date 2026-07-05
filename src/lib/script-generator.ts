@@ -23,7 +23,7 @@ export interface TableSchema {
   indexes: IndexMetadata[];
 }
 
-export function generateCreateTableScript(schema: TableSchema): string {
+export const generateCreateTableScript = (schema: TableSchema): string => {
   let script = `CREATE TABLE [dbo].[${schema.name}] (\n`;
   const columnDefs = schema.columns.map((col) => {
     let def = `  [${col.columnName}] ${col.dataType.toUpperCase()}`;

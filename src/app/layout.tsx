@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   description: 'Compare and synchronize schemas between two MSSQL databases.',
 };
 
-export default function RootLayout({
+const RootLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) => {
   return (
     <html lang="en">
       <body>
@@ -18,4 +18,6 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

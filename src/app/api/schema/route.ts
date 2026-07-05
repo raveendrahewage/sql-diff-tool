@@ -66,7 +66,7 @@ function getTableDiffDetails(source?: TableSchema, target?: TableSchema): string
   return details.join('\n');
 }
 
-export async function POST(req: NextRequest) {
+export const POST = async (req: NextRequest) => {
   try {
     const { connectionString1, connectionString2 } = await req.json();
 
