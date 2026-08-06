@@ -149,13 +149,13 @@ const Home = () => {
     let script = '';
     if (!source || !target) return '';
 
-    const sourceCols = source.columns;
-    const targetCols = target.columns;
-    const sourceColMap = new Map(sourceCols.map((c: any) => [c.columnName, c]));
-    const targetColMap = new Map(targetCols.map((c: any) => [c.columnName, c]));
+    const sourceCols: any[] = source.columns || [];
+    const targetCols: any[] = target.columns || [];
+    const sourceColMap = new Map<string, any>(sourceCols.map((c: any) => [c.columnName, c]));
+    const targetColMap = new Map<string, any>(targetCols.map((c: any) => [c.columnName, c]));
 
     // Added columns in source compared to target
-    for (const [name, col] of sourceColMap) {
+    for (const [name, col] of Array.from(sourceColMap.entries())) {
       if (!targetColMap.has(name)) {
         let def = `ALTER TABLE [dbo].[${source.name}] ADD [${col.columnName}] ${col.dataType.toUpperCase()}`;
         if (['varchar', 'nvarchar', 'char', 'nchar', 'binary', 'varbinary'].includes(col.dataType)) {
@@ -170,7 +170,7 @@ const Home = () => {
     }
 
     // Modified columns
-    for (const [name, sCol] of sourceColMap) {
+    for (const [name, sCol] of Array.from(sourceColMap.entries())) {
       const tCol = targetColMap.get(name);
       if (tCol) {
         const typeMismatch = 
@@ -532,7 +532,6 @@ const Home = () => {
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           transition: 'all 0.2s ease',
-                          hover: { background: 'var(--panel-hover)' }
                         }}
                         className="object-item"
                       >
